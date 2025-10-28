@@ -1,8 +1,9 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import React, { useState } from 'react';
-import image01 from '../../assets/abd-2.jpg';
+import image01 from '../../assets/abd-4.jpg';
 import { Phone, Mail } from "lucide-react";
-
+import { FiPhone, FiMail, FiInstagram } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 interface Post {
     id: number;
     title: string;
@@ -50,7 +51,7 @@ export default function Fyp({ posts = [] }: Props) {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.8, duration: 2 }}
                 >
-                    by Muhammad Abdillah 
+                    by Muhammad Abdillah
                 </motion.div>
             </div>
 
@@ -66,7 +67,8 @@ export default function Fyp({ posts = [] }: Props) {
                             <p>MySQL</p>
                             <p>Git & GitHub</p>
                             <p>React</p>
-                            <p className="col-span-2">WordPress</p>
+                            <p>Livewire</p>
+                            <p>WordPress</p>
                         </div>
                     </motion.div>
 
@@ -149,7 +151,7 @@ export default function Fyp({ posts = [] }: Props) {
                     />
                 )}
 
-                <motion.h2 
+                <motion.h2
                     className="text-4xl font-bold mb-12 text-lime-400 z-10"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -159,7 +161,7 @@ export default function Fyp({ posts = [] }: Props) {
                 </motion.h2>
 
                 {posts.length === 0 ? (
-                    <motion.p 
+                    <motion.p
                         className="text-gray-400 text-center z-10"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -168,24 +170,24 @@ export default function Fyp({ posts = [] }: Props) {
                         No projects to display yet. Stay tuned!
                     </motion.p>
                 ) : (
-                    <motion.div 
+                    <motion.div
                         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl z-10"
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3, duration: 0.8 }}
                     >
                         {posts.map((post) => (
-                            <motion.div 
-                                key={post.id} 
+                            <motion.div
+                                key={post.id}
                                 className="bg-gray-800 rounded-xl overflow-hidden shadow-lg cursor-pointer"
                                 whileHover={{ y: -10, scale: 1.02 }}
                                 transition={{ type: 'spring', stiffness: 300 }}
                             >
                                 {post.image && (
                                     <div className="aspect-video overflow-hidden">
-                                        <img 
-                                            src={`/storage/${post.image}`} 
-                                            alt={post.title} 
+                                        <img
+                                            src={`/storage/${post.image}`}
+                                            alt={post.title}
                                             className="w-full h-full object-cover"
                                         />
                                     </div>
@@ -226,10 +228,10 @@ export default function Fyp({ posts = [] }: Props) {
                                     Close
                                 </button>
                                 {selectedPost.image && (
-                                    <img 
-                                        src={`/storage/${selectedPost.image}`} 
-                                        alt={selectedPost.title} 
-                                        className="w-full" 
+                                    <img
+                                        src={`/storage/${selectedPost.image}`}
+                                        alt={selectedPost.title}
+                                        className="w-full"
                                     />
                                 )}
                                 <div className="p-6">
@@ -242,61 +244,84 @@ export default function Fyp({ posts = [] }: Props) {
                 </AnimatePresence>
             </div>
 
-            {/* Contact Section */}
-            <div className="min-h-screen w-full flex flex-col items-center justify-center p-10 snap-start">
-                <motion.section
-                    className="max-w-md mx-auto text-center p-6 space-y-6 text-white rounded-xl shadow-lg"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                >
-                    <motion.h2
-                        className="text-2xl font-bold text-lime-400"
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                    >
-                        Thank you for exploring my project! Have Questions?
-                    </motion.h2>
+{/* Contact Section */}
+<div className="w-full py-8 text-center border-t border-gray-800 snap-start">
 
-                    <motion.h3
-                        className="text-xl font-semibold text-white"
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.4 }}
-                    >
-                        Ready to Help!
-                    </motion.h3>
+    <motion.section
+        className="max-w-md w-full mx-auto text-center p-8 space-y-6 rounded-2xl shadow-xl"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+    >
+        <motion.h2
+            className="text-3xl font-bold text-lime-400"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+        >
+            Thank you for exploring my project! Any questions?
+        </motion.h2>
 
-                    <div className="space-y-4 mt-6">
-                        <motion.div
-                            className="flex items-center space-x-4"
-                            initial={{ opacity: 0, x: -30 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.6 }}
-                        >
-                            <Phone className="w-8 h-8 text-pink-500" />
-                            <div className="text-left">
-                                <p className="text-sm text-gray-400">Call us for quick assistance or inquiries.</p>
-                                <p className="font-medium text-white">+62 822 4787 4882</p>
-                            </div>
-                        </motion.div>
+        <motion.h3
+            className="text-xl font-semibold text-gray-200"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+        >
+            I'm ready to help!
+        </motion.h3>
 
-                        <motion.div
-                            className="flex items-center space-x-4"
-                            initial={{ opacity: 0, x: -30 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.8 }}
-                        >
-                            <Mail className="w-8 h-8 text-blue-500" />
-                            <div className="text-left">
-                                <p className="text-sm text-gray-400">Drop us a message, and we'll get back to you soon.</p>
-                                <p className="font-medium text-white">abdillahnurw@gmail.com</p>
-                            </div>
-                        </motion.div>
-                    </div>
-                </motion.section>
-            </div>
+        <div className="space-y-6 mt-6">
+
+            {/* WhatsApp */}
+            <motion.div
+                className="flex items-center space-x-4 p-4 rounded-lg hover:bg-gray-700 transition duration-300 cursor-pointer"
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.6 }}
+                onClick={() => window.open("https://wa.me/6282247874882", "_blank")}
+            >
+                <FaWhatsapp className="w-8 h-8 text-green-500 hover:scale-110 transition-transform duration-300" />
+                <div className="text-left">
+                    <p className="text-sm text-gray-400">Chat us on WhatsApp for quick assistance or inquiries.</p>
+                    <p className="font-medium text-white">+62 822 4787 4882</p>
+                </div>
+            </motion.div>
+
+            {/* Email */}
+            <motion.div
+                className="flex items-center space-x-4 p-4 rounded-lg hover:bg-gray-700 transition duration-300 cursor-pointer"
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.8 }}
+                onClick={() => window.open("mailto:abdillahnurwahed@gmail.com")}
+            >
+                <FiMail className="w-8 h-8 text-blue-500 hover:scale-110 transition-transform duration-300" />
+                <div className="text-left">
+                    <p className="text-sm text-gray-400">Send us a message, and we'll get back to you soon.</p>
+                    <p className="font-medium text-white">abdillahnurwahed@gmail.com</p>
+                </div>
+            </motion.div>
+
+            {/* Instagram */}
+            <motion.div
+                className="flex items-center space-x-4 p-4 rounded-lg hover:bg-gray-700 transition duration-300 cursor-pointer"
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1.0 }}
+                onClick={() => window.open("https://instagram.com/abdthetic", "_blank")}
+            >
+                <FiInstagram className="w-8 h-8 text-pink-500 hover:scale-110 transition-transform duration-300" />
+                <div className="text-left">
+                    <p className="text-sm text-gray-400">Follow us or DM for collaborations and updates.</p>
+                    <p className="font-medium text-white">@abdthetic</p>
+                </div>
+            </motion.div>
+
+        </div>
+    </motion.section>
+</div>
+
 
             {/* Footer */}
             <div className="w-full py-8 text-center border-t border-gray-800 snap-start">
